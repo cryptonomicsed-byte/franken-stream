@@ -256,9 +256,10 @@ class TestV1Embed:
 
     def test_legacy_embed_post(self, client):
         with patch("franken_stream.web.ProviderManager"), \
-             patch("franken_stream.web.ContentScraper") as scraper_cls:
+             patch("franken_stream.web.AsyncContentScraper") as scraper_cls:
             scraper = MagicMock()
-            scraper.fetch_embed_from_page = MagicMock(return_value="https://embed.example.com")
+            scraper.fetch_embed_from_page = AsyncMock(return_value="https://embed.example.com")
+            scraper.close = AsyncMock()
             scraper_cls.return_value = scraper
             res = client.post("/api/embed", json={"url": "https://example.com/movie/1"})
         assert res.status_code == 200

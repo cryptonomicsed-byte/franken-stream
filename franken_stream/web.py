@@ -3,7 +3,7 @@ import hashlib
 import json
 from http import HTTPStatus
 from pathlib import Path
-from typing import Optional, Set
+from typing import Optional, Set, Tuple
 
 import httpx
 import typer

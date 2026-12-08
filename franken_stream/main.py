@@ -57,6 +57,11 @@ def watch(
         franken-stream watch "Movie" --legal-only
     """
     try:
+        # Validate query
+        if not query or not query.strip():
+            console.print("[red]✗[/red] Query cannot be empty")
+            raise typer.Exit(1)
+
         # Validate proxy syntax before attempting network calls
         if proxy:
             from urllib.parse import urlparse as _urlparse
